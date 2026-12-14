@@ -6,24 +6,27 @@ Puts a separator between its children, or between the items it renders from `ite
 r.join<T>(props: JoinProps<T>): ReactNode
 ```
 
-| Prop        | Type                                    | Required |                                                 |
-| ----------- | --------------------------------------- | -------- | ----------------------------------------------- |
-| `separator` | `ReactNode`                             |          | the separator; without it, the items in a row   |
-| `items`     | `Iterable<T>`                           |          | the data to render, with `map`                  |
-| `map`       | `(item: T, index: number) => ReactNode` |          | renders one item, as in `r.each`                |
-| `within`    | `ReactElement`                          |          | see [within and key](./slots.md#within-and-key) |
-| `children`  | `ReactNode`                             |          |                                                 |
+| Prop        | Type                                    | Required | Default |                                                 |
+| ----------- | --------------------------------------- | -------- | ------- | ----------------------------------------------- |
+| `separator` | `ReactNode`                             |          | `null`  | the separator; without it, the items in a row   |
+| `items`     | `Iterable<T>`                           |          |         | the data to render, with `map`                  |
+| `map`       | `(item: T, index: number) => ReactNode` |          |         | renders one item, as in `r.each`                |
+| `within`    | `ReactElement`                          |          |         | see [within and key](./slots.md#within-and-key) |
+| `children`  | `ReactNode`                             |          |         |                                                 |
 
 ## Behavior
 
 - With `items` and `map`, the items are rendered from the data and `children` is ignored. What shouldn't appear is left out of `items`.
+- Both are needed: with only `items` or only `map`, `children` is rendered.
 - The key of an item goes on the element `map` returns; without one, the index is used.
 - Children, or items, that render nothing (`null`, `undefined`, booleans, `""`) are skipped, so separators never double up.
 - A child that is a component always counts, even if it renders nothing: `r.join` only sees its children, not what they render. For content that may be missing, use `items`.
 - No separator before the first child or after the last.
 - Children inside fragments count, at any depth.
 - Every child keeps the key of its place in the source, so a child that disappears doesn't shift the keys of the others. Children inside a fragment are prefixed with the fragment's key.
-- Every separator is keyed after the child that follows it.
+- A string or a number, as a child, an item or the separator, is wrapped in a fragment so it can take a key. A string or number child is keyed `"text-<index>"`, by its position among the children that render.
+- Every separator is keyed after the child that follows it: `"separator-<key>"`.
+- When nothing is left to render, it renders nothing. With `within`, `within` is still rendered, empty.
 
 ## Example
 

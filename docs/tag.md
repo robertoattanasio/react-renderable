@@ -7,11 +7,11 @@ r.tag<T extends ElementType = "div">(props: TagProps<T>): ReactElement
 r.tag.forward<T extends ElementType>(props: object, fallback?: ElementType): TagProps<T>
 ```
 
-| Prop       | Type                | Default |                           |
-| ---------- | ------------------- | ------- | ------------------------- |
-| `as`       | `T`                 | `"div"` | a tag name or a component |
-| `children` | `ReactNode`         |         |                           |
-| `...rest`  | `ComponentProps<T>` |         | the props of `as`         |
+| Prop       | Type                | Required | Default |                                          |
+| ---------- | ------------------- | -------- | ------- | ---------------------------------------- |
+| `as`       | `T`                 |          | `"div"` | a tag name or a component                |
+| `children` | `ReactNode`         |          |         |                                          |
+| `...rest`  | `ComponentProps<T>` |          |         | the props of `as`, passed on as they are |
 
 ## TagProps
 
@@ -25,7 +25,14 @@ The props of `T`, plus `as`. `OwnProps` are the props a component built on `r.ta
 
 ## r.tag.forward
 
-For components built on `r.tag`. It passes on the remaining props and keeps `as`: the one the consumer chose, or `fallback` when there's none.
+For components built on `r.tag`. It passes on the remaining props and keeps `as`: the one the consumer chose, or `fallback` when there's none. Without either, `r.tag` renders a `div`.
+
+| Option     | Type          | Required | Default |                                                     |
+| ---------- | ------------- | -------- | ------- | --------------------------------------------------- |
+| `props`    | `object`      | yes      |         | the remaining props of the component, `as` included |
+| `fallback` | `ElementType` |          |         | the tag when the consumer sets no `as`              |
+
+It returns the same props, typed as `TagProps<T>`, ready to spread on `r.tag`.
 
 TypeScript can't prove that the remaining props of a generic component match `ComponentProps<T>` until `T` is known. `r.tag.forward` holds that cast, so the components built on `r.tag` don't need one.
 

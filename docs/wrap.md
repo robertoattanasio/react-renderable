@@ -6,11 +6,11 @@ Nests its children inside a list of wrappers.
 r.wrap(props: WrapProps): ReactNode
 ```
 
-| Prop       | Type             | Required | Default |                                              |
-| ---------- | ---------------- | -------- | ------- | -------------------------------------------- |
-| `with`     | `ReactElement[]` | yes      |         | the wrappers, from the outermost             |
-| `when`     | `unknown`        |          | `true`  | when falsy, the children render without them |
-| `children` | `ReactNode`      |          |         | what ends up inside                          |
+| Prop       | Type                      | Required | Default |                                              |
+| ---------- | ------------------------- | -------- | ------- | -------------------------------------------- |
+| `with`     | `readonly ReactElement[]` | yes      |         | the wrappers, from the outermost             |
+| `when`     | `unknown`                 |          | `true`  | when falsy, the children render without them |
+| `children` | `ReactNode`               |          |         | what ends up inside                          |
 
 ## Behavior
 

@@ -6,10 +6,10 @@ Renders its children into another DOM element.
 r.portal(props: PortalProps): ReactNode
 ```
 
-| Prop       | Type              | Required |                      |
-| ---------- | ----------------- | -------- | -------------------- |
-| `to`       | `Element \| null` | yes      | where to render      |
-| `children` | `ReactNode`       |          | what to render there |
+| Prop       | Type              | Required | Default |                      |
+| ---------- | ----------------- | -------- | ------- | -------------------- |
+| `to`       | `Element \| null` | yes      |         | where to render      |
+| `children` | `ReactNode`       |          |         | what to render there |
 
 ## Behavior
 
@@ -20,11 +20,15 @@ r.portal(props: PortalProps): ReactNode
 ## Example
 
 ```tsx
-const [target, setTarget] = useState<Element | null>(null);
+const Dialog = () => {
+  const [target, setTarget] = useState<Element | null>(null);
 
-useEffect(() => setTarget(document.body), []);
+  useEffect(() => setTarget(document.body), []);
 
-<r.portal to={target}>
-  <Modal />
-</r.portal>;
+  return (
+    <r.portal to={target}>
+      <Modal />
+    </r.portal>
+  );
+};
 ```

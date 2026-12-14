@@ -39,15 +39,17 @@ The conditional primitives take JSX only: no lazy `() => …` form, and no narro
 - For the lists (`r.each`, `r.repeat`, `r.join`), every item becomes a direct child of `within`.
 - Every branch gets a key of its own, so it's never confused with the other one:
 
-| Primitive  | Keys                                          |
-| ---------- | --------------------------------------------- |
-| `r.guard`  | `"children"`, `"then"`                        |
-| `r.show`   | `"children"`, `"fallback"`                    |
-| `r.switch` | `"case-<index>"`, `"default"`                 |
-| `r.each`   | the key of each item, or its index; `"empty"` |
+| Primitive  | Keys                                               |
+| ---------- | -------------------------------------------------- |
+| `r.guard`  | `"children"`, `"then"`                             |
+| `r.show`   | `"children"`, `"fallback"`                         |
+| `r.switch` | `"case-<index>"`, `"default"`                      |
+| `r.each`   | the key of each item, or its index; `"empty"`      |
+| `r.repeat` | the key of each item, or its index                 |
+| `r.join`   | the key of each child or item; `"separator-<key>"` |
 
 - A key you set yourself always wins.
-- Keys are applied to elements only: strings, numbers and `null` stay as they are.
+- Keys are applied to elements only: strings, numbers and `null` stay as they are. `r.join` is the exception: it wraps a string or a number in a keyed fragment, see [r.join](./join.md#behavior).
 
 Without `within`, a wrapper placed around the primitive sees only the primitive itself as its child, never the branch inside it.
 

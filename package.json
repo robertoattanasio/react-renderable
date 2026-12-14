@@ -14,7 +14,7 @@
   ],
   "license": "MIT",
   "author": "Roberto Attanasio",
-  "homepage": "https://react-renderable.robertoattanasio.com",
+  "homepage": "https://dev.robertoattanasio.com/en/react-renderable",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/robertoattanasio/react-renderable.git"
@@ -27,7 +27,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "src"
+    "src",
+    "docs"
   ],
   "workspaces": [
     "."
@@ -36,7 +37,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./README.md": "./README.md",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
   },
   "sideEffects": false,
   "engines": {

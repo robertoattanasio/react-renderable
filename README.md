@@ -4,7 +4,7 @@
 
 Package: [npmjs.com/package/react-renderable](https://www.npmjs.com/package/react-renderable)
 
-Documentation: [react-renderable.robertoattanasio.com](https://react-renderable.robertoattanasio.com)
+Documentation: [dev.robertoattanasio.com/en/react-renderable](https://dev.robertoattanasio.com/en/react-renderable)
 
 ## Installation
 
@@ -30,17 +30,17 @@ import { r } from "react-renderable";
 
 ## API
 
-- [Slots](./docs/slots.md): elements, `map`, `within` and keys, evaluation
-- [r.guard](./docs/guard.md)
-- [r.show](./docs/show.md)
-- [r.switch](./docs/switch.md)
-- [r.each](./docs/each.md)
-- [r.repeat](./docs/repeat.md)
-- [r.join](./docs/join.md)
-- [r.wrap](./docs/wrap.md)
-- [r.inject](./docs/inject.md)
-- [r.portal](./docs/portal.md)
-- [r.tag](./docs/tag.md)
+- [Slots](./docs/slots.md): the rules every primitive follows: elements, `map`, `within` and keys, evaluation
+- [r.guard](./docs/guard.md): renders its children unless a condition holds
+- [r.show](./docs/show.md): renders its children when a condition holds, otherwise a fallback
+- [r.switch](./docs/switch.md): renders the first case that matches a value
+- [r.each](./docs/each.md): renders every item of an iterable
+- [r.repeat](./docs/repeat.md): renders something a given number of times
+- [r.join](./docs/join.md): puts a separator between children or items
+- [r.wrap](./docs/wrap.md): nests its children inside a list of wrappers
+- [r.inject](./docs/inject.md): renders something before or after its children
+- [r.portal](./docs/portal.md): renders its children into another DOM element
+- [r.tag](./docs/tag.md): an element whose tag is chosen with `as`
 
 Upgrading from 1.x: see the migration table in [CHANGELOG.md](./CHANGELOG.md).
 
