@@ -1,4 +1,4 @@
-# react-renderable
+# React Renderable
 
 `react-renderable` is a small set of primitives for deciding what to render in React: conditions, cases, lists and wrappers, written as components in the tree. They take plain JSX, add no wrapper nodes and work as Server Components.
 

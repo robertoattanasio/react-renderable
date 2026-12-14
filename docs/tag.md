@@ -48,7 +48,7 @@ A component built on `r.tag`:
 ```tsx
 type CardProps<T extends ElementType = "article"> = TagProps<T, { tone?: "light" | "dark" }>;
 
-const Card = <T extends ElementType = "article">({ tone = "light", ...rest }: CardProps<T>) => (
-  <r.tag {...r.tag.forward<T>(rest, "article")} data-tone={tone} />
-);
+const Card = <T extends ElementType = "article">({ tone = "light", ...rest }: CardProps<T>) => {
+  return <r.tag {...r.tag.forward<T>(rest, "article")} data-tone={tone} />;
+};
 ```
