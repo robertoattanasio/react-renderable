@@ -1,6 +1,6 @@
-import { elementWithChildren, elementWithKey } from "../../utils/element/element.js";
+import { elementWithChildren, elementWithKey } from "./element.helper.js";
 
-import type { GuardProps } from "./type.js";
+import type { GuardProps } from "./guard.type.js";
 
 export const Guard = ({ when, then = null, within, children = null }: GuardProps) => {
   const content = when ? elementWithKey(then, "then") : elementWithKey(children, "children");

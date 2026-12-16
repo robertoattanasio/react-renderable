@@ -12,25 +12,25 @@ Read the primitive's doc before changing it. When a primitive changes, update it
 ## Structure
 
 ```
+index.ts
 src/
-  index.ts
   r.ts
-  components/<name_snake_case>/<name_snake_case>.tsx
-  components/<name_snake_case>/type.ts
-  utils/element/element.ts
+  <name>.tsx
+  <name>.type.ts
+  element.helper.ts
 docs/
   <name-kebab-case>.md
 ```
 
 - `src/r.ts` builds `r` from the primitives. It is not `"use client"`.
-- `src/index.ts` is the only index: it exports `r` and every props type.
-- `src/utils/element/element.ts` holds the internal helpers: clone an element with children, apply a key to an element, flatten children and fragments. They are not exported.
+- `index.ts`, at the package root, is the only index: it exports `r` and every props type.
+- `src/element.helper.ts` holds the internal helpers: clone an element with children, apply a key to an element, flatten children and fragments. They are not exported.
 
 ## Naming
 
 | What               | Convention               | Example           |
 | ------------------ | ------------------------ | ----------------- |
-| folder, file       | snake_case               | `guard/guard.tsx` |
+| file               | kebab-case, then the role | `guard.type.ts`  |
 | primitive          | `r.<name>`               | `r.guard`         |
 | part               | `r.<name>.<part>`        | `r.switch.case`   |
 | function in source | PascalCase               | `Guard`           |
@@ -55,8 +55,8 @@ The function keeps its PascalCase name in the source (`const Guard = …`, then 
 
 ## Adding a primitive
 
-1. `src/components/<name>/<name>.tsx` and `type.ts`.
-2. Register it in `r` in `src/r.ts`, and export its props types from `src/index.ts`.
+1. `src/<name>.tsx` and `<name>.type.ts`.
+2. Register it in `r` in `src/r.ts`, and export its props types from `index.ts`.
 3. `docs/<name>.md`, same layout as the others.
 4. Link it under API in `README.md`.
 5. `npm run ts:check`.

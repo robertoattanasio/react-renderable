@@ -10,7 +10,7 @@ r.wrap(props: WrapProps): ReactNode
 | ---------- | ------------------------- | -------- | ------- | -------------------------------------------- |
 | `with`     | `readonly ReactElement[]` | yes      |         | the wrappers, from the outermost             |
 | `when`     | `unknown`                 |          | `true`  | when falsy, the children render without them |
-| `children` | `ReactNode`               |          |         | what ends up inside                          |
+| `children` | `ReactNode`               |          | `null`  | what ends up inside                          |
 
 ## Behavior
 

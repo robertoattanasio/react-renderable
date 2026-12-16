@@ -11,7 +11,7 @@ r.show(props: ShowProps): ReactNode
 | `when`     | `unknown`      | yes      |         | when truthy, the children are rendered          |
 | `fallback` | `ReactNode`    |          | `null`  | what to render otherwise                        |
 | `within`   | `ReactElement` |          |         | see [within and key](./slots.md#within-and-key) |
-| `children` | `ReactNode`    |          |         |                                                 |
+| `children` | `ReactNode`    |          | `null`  |                                                 |
 
 ## Behavior
 

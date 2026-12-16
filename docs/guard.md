@@ -11,7 +11,7 @@ r.guard(props: GuardProps): ReactNode
 | `when`     | `unknown`      | yes      |         | when truthy, the children are not rendered      |
 | `then`     | `ReactNode`    |          | `null`  | what to render in their place                   |
 | `within`   | `ReactElement` |          |         | see [within and key](./slots.md#within-and-key) |
-| `children` | `ReactNode`    |          |         |                                                 |
+| `children` | `ReactNode`    |          | `null`  |                                                 |
 
 ## Behavior
 

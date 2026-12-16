@@ -1,7 +1,7 @@
-import { elementWithChildren } from "../../utils/element/element.js";
+import { elementWithChildren } from "./element.helper.js";
 
 import type { ReactNode } from "react";
-import type { WrapProps } from "./type.js";
+import type { WrapProps } from "./wrap.type.js";
 
 export const Wrap = ({ with: wrappers, when = true, children = null }: WrapProps) => {
   if (!when) return children;

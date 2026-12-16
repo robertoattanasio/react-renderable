@@ -1,4 +1,4 @@
-import type { InjectProps } from "./type.js";
+import type { InjectProps } from "./inject.type.js";
 
 export const Inject = ({ before = null, after = null, children }: InjectProps) => (
   <>

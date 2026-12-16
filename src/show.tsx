@@ -1,6 +1,6 @@
-import { elementWithChildren, elementWithKey } from "../../utils/element/element.js";
+import { elementWithChildren, elementWithKey } from "./element.helper.js";
 
-import type { ShowProps } from "./type.js";
+import type { ShowProps } from "./show.type.js";
 
 export const Show = ({ when, fallback = null, within, children = null }: ShowProps) => {
   const content = when ? elementWithKey(children, "children") : elementWithKey(fallback, "fallback");

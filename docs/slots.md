@@ -12,10 +12,10 @@ A slot takes what you would write in JSX: an element, a string, a number, `null`
 
 `then={Login}` is a type error. Pass `<Login />`.
 
-| Slot                                                                                       | Type           | Why                          |
-| ------------------------------------------------------------------------------------------ | -------------- | ---------------------------- |
-| rendered in place: `then`, `fallback`, `empty`, `before`, `after`, `separator`, `children` | `ReactNode`    | rendered as it is            |
-| wrapping: `within`, `with`                                                                 | `ReactElement` | cloned with what goes inside |
+| Slot                                                                                       | Type                                      | Why                          |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------- | ---------------------------- |
+| rendered in place: `then`, `fallback`, `empty`, `before`, `after`, `separator`, `children` | `ReactNode`                               | rendered as it is            |
+| wrapping: `within`, `with`                                                                 | `ReactElement`, a list of them for `with` | cloned with what goes inside |
 
 ## Functions only in map
 
@@ -39,16 +39,16 @@ The conditional primitives take JSX only: no lazy `() => …` form, and no narro
 - For the lists (`r.each`, `r.repeat`, `r.join`), every item becomes a direct child of `within`.
 - Every branch gets a key of its own, so it's never confused with the other one:
 
-| Primitive  | Keys                                               |
-| ---------- | -------------------------------------------------- |
-| `r.guard`  | `"children"`, `"then"`                             |
-| `r.show`   | `"children"`, `"fallback"`                         |
-| `r.switch` | `"case-<index>"`, `"default"`                      |
-| `r.each`   | the key of each item, or its index; `"empty"`      |
-| `r.repeat` | the key of each item, or its index                 |
-| `r.join`   | the key of each child or item; `"separator-<key>"` |
+| Primitive  | Keys                                                                                             |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| `r.guard`  | `"children"`, `"then"`                                                                           |
+| `r.show`   | `"children"`, `"fallback"`                                                                       |
+| `r.switch` | `"case-<index>"`, `"default"`                                                                    |
+| `r.each`   | the key of each item, or its index; `"empty"`                                                    |
+| `r.repeat` | the key of each item, or its index                                                               |
+| `r.join`   | the key of each child or item, `"text-<n>-<text>"` for a string or a number; `"separator-<key>"` |
 
-- A key you set yourself always wins.
+- A key you set yourself always wins, except on the `separator` of `r.join`: it is repeated between the items, so each copy gets `"separator-<key>"`.
 - Keys are applied to elements only: strings, numbers and `null` stay as they are. `r.join` is the exception: it wraps a string or a number in a keyed fragment, see [r.join](./join.md#behavior).
 
 Without `within`, a wrapper placed around the primitive sees only the primitive itself as its child, never the branch inside it.

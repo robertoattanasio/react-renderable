@@ -1,13 +1,13 @@
-import { Each } from "./components/each/each.js";
-import { Guard } from "./components/guard/guard.js";
-import { Inject } from "./components/inject/inject.js";
-import { Join } from "./components/join/join.js";
-import { Portal } from "./components/portal/portal.js";
-import { Repeat } from "./components/repeat/repeat.js";
-import { Show } from "./components/show/show.js";
-import { Switch } from "./components/switch/switch.js";
-import { Tag } from "./components/tag/tag.js";
-import { Wrap } from "./components/wrap/wrap.js";
+import { Each } from "./each.js";
+import { Guard } from "./guard.js";
+import { Inject } from "./inject.js";
+import { Join } from "./join.js";
+import { Portal } from "./portal.js";
+import { Repeat } from "./repeat.js";
+import { Show } from "./show.js";
+import { Switch } from "./switch.js";
+import { Tag } from "./tag.js";
+import { Wrap } from "./wrap.js";
 
 export const r = {
   guard: Guard,

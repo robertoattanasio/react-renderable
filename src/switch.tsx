@@ -1,9 +1,9 @@
 import { isValidElement } from "react";
 
-import { elementFlatten, elementWithChildren, elementWithKey } from "../../utils/element/element.js";
+import { elementFlatten, elementWithChildren, elementWithKey } from "./element.helper.js";
 
 import type { ReactElement, ReactNode } from "react";
-import type { SwitchCaseProps, SwitchDefaultProps, SwitchProps } from "./type.js";
+import type { SwitchCaseProps, SwitchDefaultProps, SwitchProps } from "./switch.type.js";
 
 const SwitchCase = (_props: SwitchCaseProps): ReactNode => null;
 const SwitchDefault = (_props: SwitchDefaultProps): ReactNode => null;

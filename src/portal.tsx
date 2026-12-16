@@ -2,7 +2,7 @@
 
 import { createPortal } from "react-dom";
 
-import type { PortalProps } from "./type.js";
+import type { PortalProps } from "./portal.type.js";
 
 export const Portal = ({ to, children }: PortalProps) => {
   if (!to) return null;

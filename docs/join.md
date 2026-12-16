@@ -23,8 +23,8 @@ r.join<T>(props: JoinProps<T>): ReactNode
 - A child that is a component always counts, even if it renders nothing: `r.join` only sees its children, not what they render. For content that may be missing, use `items`.
 - No separator before the first child or after the last.
 - Children inside fragments count, at any depth.
-- Every child keeps the key of its place in the source, so a child that disappears doesn't shift the keys of the others. Children inside a fragment are prefixed with the fragment's key.
-- A string or a number, as a child, an item or the separator, is wrapped in a fragment so it can take a key. A string or number child is keyed `"text-<index>"`, by its position among the children that render.
+- Every child that is an element keeps the key of its place in the source, so a child that disappears doesn't shift the keys of the others. Children inside a fragment are prefixed with the fragment's key.
+- A string or a number, as a child, an item or the separator, is wrapped in a fragment so it can take a key. A string or a number, child or item, is keyed by its text, `"text-<n>-<text>"`, where `n` counts the earlier ones with the same text, from `0`: when the list changes, a text and the separator before it keep their keys.
 - Every separator is keyed after the child that follows it: `"separator-<key>"`.
 - When nothing is left to render, it renders nothing. With `within`, `within` is still rendered, empty.
 

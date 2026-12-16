@@ -1,6 +1,6 @@
-import { elementWithChildren, elementWithKey } from "../../utils/element/element.js";
+import { elementWithChildren, elementWithKey } from "./element.helper.js";
 
-import type { EachProps } from "./type.js";
+import type { EachProps } from "./each.type.js";
 
 export const Each = <T,>({ items, map, empty = null, within }: EachProps<T>) => {
   const list = Array.from(items);
