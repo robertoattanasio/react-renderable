@@ -1,5 +1,11 @@
 # react-renderable
 
+## 2.0.3
+
+### Patch Changes
+
+- b2a6a16: Shared tooling: the scripts, the Prettier and ESLint configs and the release workflow now come from `@robertoattanasio/tools`.
+
 ## 2.0.2
 
 ### Patch Changes
