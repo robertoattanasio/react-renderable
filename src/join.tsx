@@ -1,8 +1,7 @@
 import { Fragment, cloneElement, isValidElement } from "react";
+import type { ReactNode } from "react";
 
 import { elementFlatten, elementWithChildren, elementWithKey } from "./element.helper.js";
-
-import type { ReactNode } from "react";
 import type { JoinProps } from "./join.type.js";
 
 const joinKeyed = (node: ReactNode, key: string) =>

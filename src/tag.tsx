@@ -1,6 +1,6 @@
 import { createElement } from "react";
-
 import type { ElementType } from "react";
+
 import type { TagProps } from "./tag.type.js";
 
 export const Tag = <T extends ElementType = "div">({ as, children, ...rest }: TagProps<T>) => {

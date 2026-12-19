@@ -2,10 +2,14 @@
 
 Declarative render primitives for React, all under one `r` namespace. Public package on npm.
 
+## Shared rules
+
+What every package shares is written once, in `node_modules/@robertoattanasio/tools/docs/`: [code.md](./node_modules/@robertoattanasio/tools/docs/code.md), [package.md](./node_modules/@robertoattanasio/tools/docs/package.md), [release.md](./node_modules/@robertoattanasio/tools/docs/release.md). Read them first. Below, only what is true in this package.
+
 ## Docs
 
 - [README.md](./README.md): install, usage, links to the docs.
-- [docs/](./docs/): one file per primitive and [slots.md](./docs/slots.md) for the rules they share, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): one file per primitive and [slots.md](./docs/slots.md) for the rules they share.
 
 Read the primitive's doc before changing it. When a primitive changes, update its doc in the same change.
 
@@ -28,15 +32,15 @@ docs/
 
 ## Naming
 
-| What               | Convention               | Example           |
-| ------------------ | ------------------------ | ----------------- |
-| file               | kebab-case, then the role | `guard.type.ts`  |
-| primitive          | `r.<name>`               | `r.guard`         |
-| part               | `r.<name>.<part>`        | `r.switch.case`   |
-| function in source | PascalCase               | `Guard`           |
-| props type         | `<Primitive>Props`       | `GuardProps`      |
-| part props         | `<Primitive><Part>Props` | `SwitchCaseProps` |
-| helper             | camelCase, domain first  | `elementWithKey`  |
+| What               | Convention                | Example           |
+| ------------------ | ------------------------- | ----------------- |
+| file               | kebab-case, then the role | `guard.type.ts`   |
+| primitive          | `r.<name>`                | `r.guard`         |
+| part               | `r.<name>.<part>`         | `r.switch.case`   |
+| function in source | PascalCase                | `Guard`           |
+| props type         | `<Primitive>Props`        | `GuardProps`      |
+| part props         | `<Primitive><Part>Props`  | `SwitchCaseProps` |
+| helper             | camelCase, domain first   | `elementWithKey`  |
 
 The function keeps its PascalCase name in the source (`const Guard = …`, then `guard: Guard` in `r`), so React DevTools and error messages show a readable name.
 
@@ -49,9 +53,7 @@ The function keeps its PascalCase name in the source (`const Guard = …`, then 
 - Primitives work as Server Components. `r.portal` is the only `"use client"` file.
 - Generics are inferred from the props: `r.each` takes `T` from `items`.
 - The type assertion needed to build on `r.tag` lives in `r.tag.forward` only.
-- Relative imports end in `.js`, types are imported with `import type`.
 - React and React DOM are peer dependencies. No other dependencies.
-- No comments in the code unless asked.
 
 ## Adding a primitive
 
