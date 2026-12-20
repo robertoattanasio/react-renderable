@@ -1,5 +1,11 @@
 # react-renderable
 
+## 2.0.4
+
+### Patch Changes
+
+- 02589ad: Docs: the rules for agents move to `AGENTS.md`, and the README links the contributing guide.
+
 ## 2.0.3
 
 ### Patch Changes
